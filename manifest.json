@@ -1,0 +1,96 @@
+{
+  "id": "authenticator",
+  "name": "Authenticator",
+  "version": "1.0.0",
+  "description": "A personal TOTP vault: save secrets and copy live codes. Not Termix login 2FA.",
+  "author": {
+    "name": "Tobias Reichel",
+    "url": "https://github.com/tobiasreichel"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/tobiasreichel/termix-plugin-authenticator",
+  "docs": "https://github.com/tobiasreichel/termix-plugin-authenticator/tree/main/docs",
+  "category": "Access & Security",
+  "icon": "KeyRound",
+  "features": [
+    "Save TOTP secrets for any site or app",
+    "Live codes with a countdown, ready to copy",
+    "Paste otpauth:// URIs from exports",
+    "Secrets encrypted at rest by Termix"
+  ],
+  "env": [],
+  "engine": {
+    "termix": ">=26.11.2-0",
+    "api": "^2.0.0"
+  },
+  "capabilities": [
+    "db:own",
+    "secrets:own",
+    "network:serve",
+    "ui:surface",
+    "operations:provide"
+  ],
+  "sandbox": {
+    "schedules": [],
+    "events": []
+  },
+  "contributes": {
+    "tabs": [
+      {
+        "id": "authenticator",
+        "titleKey": "tab.title",
+        "icon": "KeyRound",
+        "openFrom": ["rail"]
+      }
+    ],
+    "permissions": [
+      {
+        "name": "use",
+        "titleKey": "permissions.use.title",
+        "descriptionKey": "permissions.use.description",
+        "defaultRoles": ["admin", "user"]
+      }
+    ],
+    "settings": {
+      "user": [
+        {
+          "key": "hideCodes",
+          "type": "boolean",
+          "labelKey": "settings.user.hideCodes.label",
+          "descriptionKey": "settings.user.hideCodes.description",
+          "default": false
+        }
+      ]
+    },
+    "operations": {
+      "actions": [
+        {
+          "id": "authenticator.count-accounts",
+          "titleKey": "operations.count.title",
+          "scope": "server",
+          "risk": "read",
+          "permission": "use",
+          "surfaces": {
+            "palette": false
+          }
+        }
+      ],
+      "signals": [
+        {
+          "id": "authenticator.accounts",
+          "titleKey": "operations.count.title",
+          "read": "authenticator.count-accounts",
+          "scope": "server",
+          "kind": "count"
+        }
+      ]
+    },
+    "mobile": {
+      "mode": "webview",
+      "views": ["authenticator"],
+      "sizes": ["phone", "tablet"]
+    }
+  },
+  "locales": "locales",
+  "platforms": ["linux", "win32", "darwin"]
+}

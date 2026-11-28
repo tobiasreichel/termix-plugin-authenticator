@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Termix-SSH/Termix/main/scripts/authz/authz.schema.json",
+  "seed": [
+    {
+      "as": "owner",
+      "method": "POST",
+      "path": "/plugin-api/authenticator/accounts",
+      "body": {
+        "secret": "JBSWY3DPEHPK3PXP",
+        "label": "authz-own",
+        "issuer": "Termix"
+      }
+    }
+  ],
+  "routes": {
+    "GET /plugin-api/authenticator/accounts": {
+      "access": "user",
+      "permission": "authenticator.use",
+      "filtered": true,
+      "note": "Lists only the caller's own accounts and live codes"
+    },
+    "POST /plugin-api/authenticator/accounts": {
+      "access": "user",
+      "permission": "authenticator.use",
+      "body": {
+        "secret": "JBSWY3DPEHPK3PXP",
+        "label": "authz",
+        "issuer": "Termix"
+      }
+    },
+    "PATCH /plugin-api/authenticator/accounts/:id": {
+      "access": "user",
+      "permission": "authenticator.use",
+      "own": true,
+      "body": { "label": "renamed" }
+    },
+    "DELETE /plugin-api/authenticator/accounts/:id": {
+      "access": "user",
+      "permission": "authenticator.use",
+      "own": true
+    }
+  }
+}

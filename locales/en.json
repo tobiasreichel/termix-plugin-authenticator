@@ -1,0 +1,68 @@
+{
+  "plugin": {
+    "name": "Authenticator",
+    "description": "A personal TOTP vault: save secrets and copy live codes. Not Termix login 2FA."
+  },
+  "tab": {
+    "title": "Authenticator",
+    "empty": "No accounts yet",
+    "emptyHint": "Add a secret or paste an otpauth:// URI from an export.",
+    "noResults": "No accounts match your search.",
+    "search": "Search accounts",
+    "add": "Add account",
+    "error": "Could not load accounts."
+  },
+  "form": {
+    "addTitle": "New account",
+    "editTitle": "Edit account",
+    "uri": "otpauth URI",
+    "uriHint": "Optional. Paste a full otpauth://totp/... link to fill the rest.",
+    "secret": "Secret",
+    "secretHint": "Base32 secret from the site, if you are not pasting a URI.",
+    "issuer": "Issuer",
+    "label": "Account",
+    "notes": "Notes",
+    "favorite": "Favorite",
+    "add": "Add",
+    "save": "Save"
+  },
+  "row": {
+    "copy": "Copy code",
+    "favorite": "Favorite",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "confirm": {
+    "deleteTitle": "Delete account?",
+    "deleteBody": "Remove {{name}} from Authenticator. You can add it again later if you still have the secret.",
+    "delete": "Delete"
+  },
+  "toast": {
+    "added": "Account added",
+    "updated": "Account updated",
+    "deleted": "Account deleted",
+    "copied": "Code copied",
+    "copyFailed": "Could not copy the code",
+    "saveFailed": "Could not save the account",
+    "deleteFailed": "Could not delete the account"
+  },
+  "permissions": {
+    "use": {
+      "title": "Use Authenticator",
+      "description": "Open Authenticator and manage your own TOTP accounts."
+    }
+  },
+  "settings": {
+    "user": {
+      "hideCodes": {
+        "label": "Hide codes until clicked",
+        "description": "Show dots instead of codes until you tap one. Useful on shared screens."
+      }
+    }
+  },
+  "operations": {
+    "count": {
+      "title": "Accounts"
+    }
+  }
+}

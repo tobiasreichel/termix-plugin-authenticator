@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "tables": {
+    "accounts": {
+      "columns": {
+        "id": {
+          "type": "id",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "userId": {
+          "type": "refUser",
+          "length": 255,
+          "notNull": true
+        },
+        "issuer": {
+          "type": "varchar",
+          "length": 255,
+          "notNull": true,
+          "defaultValue": ""
+        },
+        "label": {
+          "type": "varchar",
+          "length": 255,
+          "notNull": true
+        },
+        "secretSealed": {
+          "type": "text",
+          "notNull": true
+        },
+        "algorithm": {
+          "type": "varchar",
+          "length": 16,
+          "notNull": true,
+          "defaultValue": "SHA1"
+        },
+        "digits": {
+          "type": "integer",
+          "notNull": true,
+          "defaultValue": 6
+        },
+        "period": {
+          "type": "integer",
+          "notNull": true,
+          "defaultValue": 30
+        },
+        "notes": {
+          "type": "text",
+          "notNull": true,
+          "defaultValue": ""
+        },
+        "favorite": {
+          "type": "boolean",
+          "notNull": true,
+          "defaultValue": false
+        },
+        "sortOrder": {
+          "type": "integer",
+          "notNull": true,
+          "defaultValue": 0
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "notNull": true,
+          "defaultNow": true
+        },
+        "updatedAt": {
+          "type": "timestamp",
+          "notNull": true,
+          "defaultNow": true
+        }
+      },
+      "indexes": [
+        {
+          "name": "idx_p_authenticator_accounts_user_id",
+          "columns": [
+            "userId"
+          ]
+        }
+      ]
+    }
+  }
+}
